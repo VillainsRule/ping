@@ -107,7 +107,7 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
     }
 
     const openEditPage = (page: Page) => {
-        setEditPage({ ...page, groups: page.groups ? [...page.groups.map(g => ({ ...g, services: [...g.services] }))] : [] })
+        setEditPage({ ...page, groups: page.groups ? page.groups.map(g => ({ ...g, services: [...g.services] })) : [] })
         setPageEditorOpen(true)
     }
 
@@ -176,7 +176,7 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
                             <Input
                                 placeholder='Search services...'
                                 value={search}
-                                onChange={e => setSearch(e.target.value)}
+                                onChange={e => setSearch(e.currentTarget.value)}
                                 className='flex-1 h-9'
                             />
 
@@ -276,11 +276,11 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
                         <div className='flex flex-col gap-4 px-4 py-4'>
                             <div className='space-y-1.5'>
                                 <Label>Name</Label>
-                                <Input value={editSvc.name ?? ''} onChange={e => setEditSvc(s => ({ ...s!, name: e.target.value }))} />
+                                <Input value={editSvc.name ?? ''} onChange={e => setEditSvc(s => ({ ...s!, name: e.currentTarget.value }))} />
                             </div>
                             <div className='space-y-1.5'>
                                 <Label>URL</Label>
-                                <Input value={editSvc.url ?? ''} onChange={e => setEditSvc(s => ({ ...s!, url: e.target.value }))} placeholder='https://' />
+                                <Input value={editSvc.url ?? ''} onChange={e => setEditSvc(s => ({ ...s!, url: e.currentTarget.value }))} placeholder='https://' />
                             </div>
                             <div className='space-y-1.5'>
                                 <Label>Ping interval (seconds)</Label>
@@ -288,7 +288,7 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
                                     type='number'
                                     min={1}
                                     value={editSvc.intervalSeconds ?? 10}
-                                    onChange={e => setEditSvc(s => ({ ...s!, intervalSeconds: parseInt(e.target.value) || 10 }))}
+                                    onChange={e => setEditSvc(s => ({ ...s!, intervalSeconds: parseInt(e.currentTarget.value) || 10 }))}
                                 />
                             </div>
                             <div className='space-y-1.5'>
@@ -314,7 +314,7 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
                                     <Input
                                         placeholder='Tag name'
                                         value={editSvc.tag ?? ''}
-                                        onChange={e => setEditSvc(s => ({ ...s!, tag: e.target.value }))}
+                                        onChange={e => setEditSvc(s => ({ ...s!, tag: e.currentTarget.value }))}
                                         autoFocus={customTagMode}
                                     />
                                 )}
@@ -394,27 +394,27 @@ function PageEditorForm({
         <div className='flex flex-col gap-4 px-4 py-4'>
             <div className='space-y-1.5'>
                 <Label>Slug</Label>
-                <Input value={page.name} onChange={e => set('name', e.target.value)} />
+                <Input value={page.name} onChange={e => set('name', e.currentTarget.value)} />
             </div>
             <div className='space-y-1.5'>
                 <Label>Hostname</Label>
-                <Input value={page.hostname} onChange={e => set('hostname', e.target.value)} placeholder='status.example.com' />
+                <Input value={page.hostname} onChange={e => set('hostname', e.currentTarget.value)} placeholder='status.example.com' />
             </div>
             <div className='space-y-1.5'>
                 <Label>Title</Label>
-                <Input value={page.title} onChange={e => set('title', e.target.value)} />
+                <Input value={page.title} onChange={e => set('title', e.currentTarget.value)} />
             </div>
             <div className='space-y-1.5'>
                 <Label>Description</Label>
-                <Input value={page.description} onChange={e => set('description', e.target.value)} />
+                <Input value={page.description} onChange={e => set('description', e.currentTarget.value)} />
             </div>
             <div className='space-y-1.5'>
                 <Label>Footer text</Label>
-                <Input value={page.footerText} onChange={e => set('footerText', e.target.value)} />
+                <Input value={page.footerText} onChange={e => set('footerText', e.currentTarget.value)} />
             </div>
             <div className='space-y-1.5'>
                 <Label>Icon URL</Label>
-                <Input value={page.iconUrl} onChange={e => set('iconUrl', e.target.value)} placeholder='https://...' />
+                <Input value={page.iconUrl} onChange={e => set('iconUrl', e.currentTarget.value)} placeholder='https://...' />
             </div>
 
             <Separator />
@@ -492,7 +492,7 @@ function GroupEditor({
                 <Input
                     className='flex-1 h-7 text-sm'
                     value={group.name}
-                    onChange={e => onUpdate({ ...group, name: e.target.value })}
+                    onChange={e => onUpdate({ ...group, name: e.currentTarget.value })}
                 />
                 <div className='flex gap-1'>
                     <Button size='icon-xs' variant='ghost' onClick={onMoveUp} disabled={!onMoveUp}>↑</Button>
@@ -520,7 +520,7 @@ function GroupEditor({
                     className='h-7 text-sm'
                     placeholder='Add service...'
                     value={svcSearch}
-                    onChange={e => setSvcSearch(e.target.value)}
+                    onChange={e => setSvcSearch(e.currentTarget.value)}
                 />
                 {svcSearch && availableServices.length > 0 && (
                     <div className='absolute z-10 mt-1 w-full border rounded-md bg-popover shadow-md'>
