@@ -20,8 +20,6 @@
     "devDependencies": {
         "@preact/preset-vite": "^2.10.6",
         "@types/node": "^24",
-        "@types/react": "^19",
-        "@types/react-dom": "^19",
         "typescript": "~6",
         "vite": "^8"
     }
